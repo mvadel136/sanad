@@ -1,0 +1,52 @@
+id: IGE
+name:
+  en: General State Inspectorate (IGE)
+  fr: Inspection Générale de l'État (IGE)
+  ar: المفتشية العامة للدولة
+kind: institution
+role: General and permanent mission of control, investigation and inquiry over public administration, attached to the Presidency (decree 2022-018
+  art. 2, 7, 8). Verifies, evaluates and reports; refers offences to the courts.
+may:
+- open_inspection
+- request_documents
+- issue_inspection_report_draft
+- recommend_corrective_measures
+- refer_to_prosecutor
+must_not:
+- change the AI assistant
+- decide a procurement complaint (ARMP)
+founding_texts:
+- fr:décret:18-2022#2
+- fr:décret:18-2022#7
+- fr:décret:18-2022#8
+action_labels:
+  open_inspection:
+    en: Open an inspection
+    fr: Ouvrir une mission d'inspection
+    ar: فتح مهمة تفتيش
+  request_documents:
+    en: Request documents
+    fr: Demander des documents
+    ar: طلب وثائق
+  issue_inspection_report_draft:
+    en: Draft an inspection report
+    fr: Préparer un rapport d'inspection
+    ar: إعداد تقرير تفتيش
+  recommend_corrective_measures:
+    en: Recommend corrective measures
+    fr: Recommander des mesures correctives
+    ar: التوصية بإجراءات تصحيحية
+  refer_to_prosecutor:
+    en: Refer to the prosecutor
+    fr: Saisir le procureur
+    ar: الإحالة إلى النيابة
+coordination_rules:
+- id: R1
+  rule: A transfer of personal data to a third country needs the APD to be informed first (law 2017-020 art. 22).
+- id: R2
+  rule: When the Arabic and French editions disagree, no agent states one value as the law until the official text is confirmed (SGG / signatory).
+- id: R3
+  rule: Every action with public or legal effect is a proposal until a named human approves it.
+- id: R4
+  rule: Every legal claim cites an article the agent actually received from the adviser, in force on the step date (or says it is not).
+runtime: server/exercise/ (engine.py, guard.py, ledger.py, backends.py, adviser.py) of the Sanad repository

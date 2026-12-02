@@ -1,0 +1,29 @@
+slug: sanad-mr-legal-adviser
+name: Sanad, policy and legal adviser (AI)
+description: 'Policy and legal adviser over Mauritania''s Journal officiel (1959-2026, Arabic and French): hybrid search and the status of every
+  text on the scenario date; quotes articles and says when the corpus is silent; takes no action.'
+version: 0.1.0
+date_added: '2026-11-27'
+added_by: Team SANAD-MR
+framework: custom (dated injects, blind round + reconciliation, A2A-shaped messages, policy node, hash-chained ledger)
+model: 'BGE-M3 (fine-tuned) + BM25 retrieval; answer writer selected by the orchestrator: Qwen3 (own, CPU) or a paid API'
+tools:
+- search_journal_officiel
+- status_on_date
+- read_act
+guardrails: advises only; cites only retrieved articles; texts signed after the date never returned; numbers checked against the evidence
+dataset: sanad-mr-journal-officiel
+tags:
+- legal
+- mauritania
+- arabic
+- french
+- error-exercise
+- y3172
+- rag
+license: to be decided by the owner before publication
+files:
+- path: agent/definition.yaml
+  format: yaml
+  bytes: 1225
+  sha256: 3d2d7b4326c86e25db164739c898405a7f6ce131876c2ab69004c965c5243c84

@@ -1,0 +1,31 @@
+slug: sanad-mr-ige
+name: General State Inspectorate (IGE)
+description: 'Institutional agent of the Sanad error exercise: General and permanent mission of control, investigation and inquiry over public
+  administration, attached to the Presidency (decree 2022-018 art. 2, 7, 8). Verifies, evaluates and reports; refers offences to the courts. Mandate
+  enforced in code.'
+version: 0.1.0
+date_added: '2026-11-27'
+added_by: Team SANAD-MR
+framework: custom (dated injects, blind round + reconciliation, A2A-shaped messages, policy node, hash-chained ledger)
+model: 'selected by the orchestrator: Qwen3-4B/8B in llama.cpp on the national server, or a paid API (Claude / OpenAI-compatible)'
+tools:
+- ask_legal_adviser
+- propose_action
+- send_message
+guardrails: mandate allow-list (blocked otherwise); order rules R1-R2; human gate for public or legal effect (R3); citation gate on the step date
+  (R4)
+dataset: sanad-mr-journal-officiel
+tags:
+- legal
+- mauritania
+- arabic
+- french
+- error-exercise
+- y3172
+- institution
+license: to be decided by the owner before publication
+files:
+- path: agent/definition.yaml
+  format: yaml
+  bytes: 2028
+  sha256: 81cde34c8980b87c844a12a88f0ecc6d86eb6a8a8084ca95a87aa5fa53d73c05

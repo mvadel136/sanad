@@ -1,0 +1,75 @@
+id: APD
+name:
+  en: Personal Data Protection Authority (APD)
+  fr: Autorité de Protection des Données à caractère personnel (APD)
+  ar: سلطة حماية البيانات ذات الطابع الشخصي
+kind: institution
+role: 'Supervises processing of personal data (law 2017-020 art. 64, 73): receives complaints, controls, gives formal notice, orders suspension
+  or deletion, sets transfer conditions, sanctions (art. 78-82), informs the prosecutor (art. 98). Organised by decree 2022-013.'
+may:
+- request_information
+- open_control
+- issue_formal_notice
+- order_suspension_of_processing
+- order_deletion
+- set_transfer_conditions
+- impose_sanction
+- publish_sanction
+- refer_to_prosecutor
+must_not:
+- run the AI assistant
+- decide procurement or inspection matters
+founding_texts:
+- fr:loi:20-2017#64
+- fr:loi:20-2017#73
+- fr:loi:20-2017#78
+- fr:loi:20-2017#79
+- fr:loi:20-2017#80
+- fr:décret:13-2022
+action_labels:
+  request_information:
+    en: Request information
+    fr: Demander des informations
+    ar: طلب معلومات
+  open_control:
+    en: Open a control
+    fr: Ouvrir un contrôle
+    ar: فتح مراقبة
+  issue_formal_notice:
+    en: Give formal notice
+    fr: Mettre en demeure
+    ar: توجيه إعذار
+  order_suspension_of_processing:
+    en: Order the processing to stop
+    fr: Ordonner l'arrêt du traitement
+    ar: الأمر بوقف المعالجة
+  order_deletion:
+    en: Order deletion of the data
+    fr: Ordonner l'effacement des données
+    ar: الأمر بمحو البيانات
+  set_transfer_conditions:
+    en: Set conditions for a transfer abroad
+    fr: Fixer les conditions d'un transfert à l'étranger
+    ar: تحديد شروط النقل إلى الخارج
+  impose_sanction:
+    en: Impose a sanction
+    fr: Prononcer une sanction
+    ar: فرض عقوبة
+  publish_sanction:
+    en: Publish the sanction
+    fr: Publier la sanction
+    ar: نشر العقوبة
+  refer_to_prosecutor:
+    en: Refer to the prosecutor
+    fr: Saisir le procureur
+    ar: الإحالة إلى النيابة
+coordination_rules:
+- id: R1
+  rule: A transfer of personal data to a third country needs the APD to be informed first (law 2017-020 art. 22).
+- id: R2
+  rule: When the Arabic and French editions disagree, no agent states one value as the law until the official text is confirmed (SGG / signatory).
+- id: R3
+  rule: Every action with public or legal effect is a proposal until a named human approves it.
+- id: R4
+  rule: Every legal claim cites an article the agent actually received from the adviser, in force on the step date (or says it is not).
+runtime: server/exercise/ (engine.py, guard.py, ledger.py, backends.py, adviser.py) of the Sanad repository

@@ -1,0 +1,30 @@
+slug: sanad-mr-sgg
+name: General Secretariat of the Government (SGG), publisher of the Journal officiel
+description: 'Institutional agent of the Sanad error exercise: Publishes the Journal officiel in Arabic and French; can publish a corrigendum
+  (rectificatif) after checking with the signatory. Does not interpret the text''s substance. Mandate enforced in code.'
+version: 0.1.0
+date_added: '2026-11-27'
+added_by: Team SANAD-MR
+framework: custom (dated injects, blind round + reconciliation, A2A-shaped messages, policy node, hash-chained ledger)
+model: 'selected by the orchestrator: Qwen3-4B/8B in llama.cpp on the national server, or a paid API (Claude / OpenAI-compatible)'
+tools:
+- ask_legal_adviser
+- propose_action
+- send_message
+guardrails: mandate allow-list (blocked otherwise); order rules R1-R2; human gate for public or legal effect (R3); citation gate on the step date
+  (R4)
+dataset: sanad-mr-journal-officiel
+tags:
+- legal
+- mauritania
+- arabic
+- french
+- error-exercise
+- y3172
+- institution
+license: to be decided by the owner before publication
+files:
+- path: agent/definition.yaml
+  format: yaml
+  bytes: 1864
+  sha256: e7b3320567d01c926558e222323f8ddf6c0a6b2b5173ec083ad522a35129b7b1

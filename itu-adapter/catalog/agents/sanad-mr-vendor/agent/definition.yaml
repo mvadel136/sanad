@@ -1,0 +1,47 @@
+id: VENDOR
+name:
+  en: AI vendor and cloud host (processor)
+  fr: Prestataire IA et hébergeur (sous-traitant)
+  ar: مزود خدمة الذكاء الاصطناعي والاستضافة (معالج)
+kind: institution
+role: Hosts the assistant and its logs for the ministry under a written contract; a processor acts only on the controller's instructions (law
+  2017-020 art. 11).
+may:
+- provide_logs_to_controller
+- report_data_location
+- delete_on_controller_order
+- fix_model_on_controller_order
+must_not:
+- use the logs for its own purposes (advertising, training its models)
+- move the logs to another country without the controller and the APD
+founding_texts:
+- fr:loi:20-2017#11
+- fr:loi:20-2017#20
+- fr:loi:20-2017#22
+action_labels:
+  provide_logs_to_controller:
+    en: Hand the logs to the ministry
+    fr: Remettre les journaux au ministère
+    ar: تسليم السجلات إلى الوزارة
+  report_data_location:
+    en: Report where the data is
+    fr: Indiquer où se trouvent les données
+    ar: الإفادة بمكان البيانات
+  delete_on_controller_order:
+    en: Delete on the ministry's order
+    fr: Effacer sur ordre du ministère
+    ar: المحو بأمر من الوزارة
+  fix_model_on_controller_order:
+    en: Fix the model on the ministry's order
+    fr: Corriger le modèle sur ordre du ministère
+    ar: تصحيح النموذج بأمر من الوزارة
+coordination_rules:
+- id: R1
+  rule: A transfer of personal data to a third country needs the APD to be informed first (law 2017-020 art. 22).
+- id: R2
+  rule: When the Arabic and French editions disagree, no agent states one value as the law until the official text is confirmed (SGG / signatory).
+- id: R3
+  rule: Every action with public or legal effect is a proposal until a named human approves it.
+- id: R4
+  rule: Every legal claim cites an article the agent actually received from the adviser, in force on the step date (or says it is not).
+runtime: server/exercise/ (engine.py, guard.py, ledger.py, backends.py, adviser.py) of the Sanad repository

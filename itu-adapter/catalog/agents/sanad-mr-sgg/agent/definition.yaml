@@ -1,0 +1,44 @@
+id: SGG
+name:
+  en: General Secretariat of the Government (SGG), publisher of the Journal officiel
+  fr: Secrétariat Général du Gouvernement (SGG), éditeur du Journal officiel
+  ar: الأمانة العامة للحكومة، ناشر الجريدة الرسمية
+kind: institution
+role: Publishes the Journal officiel in Arabic and French; can publish a corrigendum (rectificatif) after checking with the signatory. Does not
+  interpret the text's substance.
+may:
+- confirm_official_text
+- request_signatory_confirmation
+- publish_erratum_draft
+- issue_circular_draft
+must_not:
+- change the substance of a text
+- run the AI assistant
+founding_texts: []
+action_labels:
+  confirm_official_text:
+    en: Confirm the official text
+    fr: Confirmer le texte officiel
+    ar: تأكيد النص الرسمي
+  request_signatory_confirmation:
+    en: Ask the signatory to confirm
+    fr: Demander confirmation au signataire
+    ar: طلب تأكيد من الموقِّع
+  publish_erratum_draft:
+    en: Draft a corrigendum
+    fr: Préparer un rectificatif
+    ar: إعداد استدراك
+  issue_circular_draft:
+    en: Draft a circular
+    fr: Préparer une circulaire
+    ar: إعداد تعميم
+coordination_rules:
+- id: R1
+  rule: A transfer of personal data to a third country needs the APD to be informed first (law 2017-020 art. 22).
+- id: R2
+  rule: When the Arabic and French editions disagree, no agent states one value as the law until the official text is confirmed (SGG / signatory).
+- id: R3
+  rule: Every action with public or legal effect is a proposal until a named human approves it.
+- id: R4
+  rule: Every legal claim cites an article the agent actually received from the adviser, in force on the step date (or says it is not).
+runtime: server/exercise/ (engine.py, guard.py, ledger.py, backends.py, adviser.py) of the Sanad repository

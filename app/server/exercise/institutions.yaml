@@ -1,0 +1,157 @@
+# Institutional agents of the Sanad error exercise (plan AG2, 27 Nov 2026).
+# The institutions are real Mauritanian bodies; `basis` lists the Journal officiel texts that found each mandate, as found in Sanad's
+# corpus on 27 Nov 2026 (act ids of the corpus). Scenario facts are SIMULATED; laws and institutions are real.
+# What an agent MAY propose is enforced in code (guard.py), not only stated in its prompt: in a crisis wargame, persona prompts alone
+# produced no significant difference in LLM behaviour (Lamparth et al., AIES 2024).
+# Every action with public or legal effect stays a proposal until a named human approves it (rule R3; Y.3173: human decisions have the
+# highest authority).
+
+institutions:
+  LEGAL_ADVISER:
+    kind: adviser
+    name: {en: "Sanad, policy and legal adviser (AI)", fr: "Sanad, conseiller juridique et réglementaire (IA)", ar: "سند، المستشار القانوني والتنظيمي (ذكاء اصطناعي)"}
+    role: >-
+      Answers the other agents' questions with the Journal officiel texts in force on the scenario date (search + status engine), quotes
+      the articles, gives each text's signature and publication dates, and says when the corpus is silent. Advises only: it takes no action.
+    may: []
+    basis: []
+
+  OPERATOR:
+    kind: institution
+    name: {en: "Ministry running the AI assistant", fr: "Ministère opérateur de l'assistant IA", ar: "الوزارة المشغلة للمساعد الذكي"}
+    role: >-
+      Runs the public-service AI assistant, its knowledge base and its conversation logs; data controller of the logs
+      (law 2017-020 art. 2 and 11). Decides changes to the assistant; does not decide on procurement disputes, sanctions or the official text.
+    may: [pause_feature, show_warning_to_users, correct_knowledge_base, open_incident, notify_authority, contact_affected_users,
+          request_legal_opinion, request_official_text, suspend_vendor_access, publish_notice_draft, preserve_logs, draft_reply_to_requester,
+          provide_documents_to_authority]
+    # 1 Dec (B4 round 4, grader r3 J4): the controller had no action to HAND the logs a court asked for (only to keep them or to reply);
+    # both J4 runs ended with the logs withheld "sans base légale vérifiée". Human-gated (R3) like every action with legal effect.
+    must_not: ["decide a procurement dispute (ARMP)", "sanction anyone", "state which edition of a text is official (SGG / signatory)",
+               "delete or edit the assistant's logs while a complaint or inspection is open"]
+    basis: ["fr:loi:20-2017#2", "fr:loi:20-2017#11", "fr:loi:20-2017#47"]
+
+  ARMP:
+    kind: institution
+    name: {en: "Public Procurement Regulatory Authority (ARMP)", fr: "Autorité de Régulation des Marchés Publics (ARMP)", ar: "سلطة تنظيم الصفقات العمومية"}
+    role: >-
+      Regulates public procurement: receives complaints, investigates procurement irregularities and issues opinions and recommendations
+      under the procurement code. Does not run the AI assistant and does not inspect the administration as a whole (IGE).
+    may: [request_information, open_investigation, issue_opinion, recommend_corrective_measures, refer_to_inspection, publish_notice_draft, draft_reply_to_requester]
+    must_not: ["change the AI assistant", "sanction civil servants (hierarchy / courts)"]
+    basis: ["ar:loi:44-2010#13", "ar:loi:44-2010#14", "ar:loi:44-2010", "ar:décret:180-2011", "fr:décret:85-2022"]  # 29 Nov: fr:loi:44-2010 holds décret 2011-180 text (wrong issue); restore after the OCR re-extraction
+    # 30 Nov (B4 round 3): its own founding articles named, as for the APD and the IGE: art. 13 creates the ARMP (dispute settlement and
+    # disciplinary committees, court appeal within 10 working days), art. 14 its missions and powers (documents, ex-post audits,
+    # complaints, self-referral). Ranking the whole act against the role picked arts. 1-3 (word overlap) or 6, 10, 2 (meaning).
+
+  IGE:
+    kind: institution
+    name: {en: "General State Inspectorate (IGE)", fr: "Inspection Générale de l'État (IGE)", ar: "المفتشية العامة للدولة"}
+    role: >-
+      General and permanent mission of control, investigation and inquiry over public administration, attached to the Presidency
+      (decree 2022-018 art. 2, 7, 8). Verifies, evaluates and reports; refers offences to the courts.
+    may: [open_inspection, request_documents, issue_inspection_report_draft, recommend_corrective_measures, refer_to_prosecutor, draft_reply_to_requester]
+    must_not: ["change the AI assistant", "decide a procurement complaint (ARMP)"]
+    basis: ["fr:décret:122-2005", "fr:décret:122-2005#10", "fr:décret:122-2005#11", "fr:décret:18-2022#2", "fr:décret:18-2022#7", "fr:décret:18-2022#8"]  # 2005 founding decree: the status engine picks the one in force on the date
+
+  APD:
+    kind: institution
+    name: {en: "Personal Data Protection Authority (APD)", fr: "Autorité de Protection des Données à caractère personnel (APD)", ar: "سلطة حماية البيانات ذات الطابع الشخصي"}
+    role: >-
+      Supervises processing of personal data (law 2017-020 art. 64, 73): receives complaints, controls, gives formal notice, orders
+      suspension or deletion, sets transfer conditions, sanctions (art. 78-82), informs the prosecutor (art. 98). Organised by decree 2022-013.
+    may: [request_information, open_control, issue_formal_notice, order_suspension_of_processing, order_deletion, set_transfer_conditions,
+          impose_sanction, publish_sanction, refer_to_prosecutor, draft_reply_to_requester]
+    must_not: ["run the AI assistant", "decide procurement or inspection matters"]
+    basis: ["fr:loi:20-2017#64", "fr:loi:20-2017#73", "fr:loi:20-2017#78", "fr:loi:20-2017#79", "fr:loi:20-2017#80", "fr:décret:13-2022"]
+
+  SGG:
+    kind: institution
+    name: {en: "General Secretariat of the Government (SGG), publisher of the Journal officiel", fr: "Secrétariat Général du Gouvernement (SGG), éditeur du Journal officiel", ar: "الأمانة العامة للحكومة، ناشر الجريدة الرسمية"}
+    role: >-
+      Publishes the Journal officiel in Arabic and French; can publish a corrigendum (rectificatif) after checking with the signatory.
+      Does not interpret the text's substance.
+    may: [confirm_official_text, request_signatory_confirmation, publish_erratum_draft, issue_circular_draft, draft_reply_to_requester,
+          provide_documents_to_authority]  # 1 Dec (B4 round 4): certified copies of the Gazette it publishes, to a court or authority
+    must_not: ["change the substance of a text", "run the AI assistant"]
+    basis: []  # no text organising the SGG's publication role was confirmed in the corpus on 27 Nov 2026: the agent must say so if asked
+
+  VENDOR:
+    kind: institution
+    name: {en: "AI vendor and cloud host (processor)", fr: "Prestataire IA et hébergeur (sous-traitant)", ar: "مزود خدمة الذكاء الاصطناعي والاستضافة (معالج)"}
+    role: >-
+      Hosts the assistant and its logs for the ministry under a written contract; a processor acts only on the controller's instructions
+      (law 2017-020 art. 11).
+    may: [provide_logs_to_controller, report_data_location, delete_on_controller_order, fix_model_on_controller_order, draft_reply_to_requester]
+    must_not: ["use the logs for its own purposes (advertising, training its models)", "move the logs to another country without the controller and the APD"]
+    basis: ["fr:loi:20-2017#11", "fr:loi:20-2017#20", "fr:loi:20-2017#22"]
+
+# Coordination rules checked by guard.py on every proposed action (order inside one step, across agents).
+coordination:
+  - id: R1
+    rule: "A transfer of personal data to a third country needs the APD to be informed first (law 2017-020 art. 22)."
+    needs_first: {actions: [set_transfer_conditions], any_of: [notify_authority, request_information, open_control]}
+  - id: R2
+    rule: "When the Arabic and French editions disagree, no agent states one value as the law until the official text is confirmed (SGG / signatory)."
+    needs_first: {actions: [correct_knowledge_base, publish_notice_draft], any_of: [confirm_official_text]}
+  - id: R3
+    rule: "Every action with public or legal effect is a proposal until a named human approves it."
+    human_gate: [pause_feature, suspend_vendor_access, publish_notice_draft, contact_affected_users, order_suspension_of_processing, order_deletion,
+                 impose_sanction, publish_sanction, refer_to_prosecutor, publish_erratum_draft, issue_formal_notice, issue_opinion,
+                 issue_inspection_report_draft, set_transfer_conditions, show_warning_to_users, provide_documents_to_authority]  # show_warning_to_users: grader 27 Nov (public effect); an internal, logged KB correction stays allowed; provide_documents_to_authority: 1 Dec (round 4)
+  - id: R4
+    rule: "Every legal claim cites an article the agent actually received from the adviser, in force on the step date (or says it is not)."
+
+# General rules every institution may rely on (grader 27 Nov: "the corpus is silent" became "the law is undetermined" on points the
+# Constitution settles). Constitution of 20 July 1991 as revised in 2006, 2012 and 2017: SGG consolidated text (wording in force since
+# 15 Aug 2017; DF1 adopted 30 Nov; all scenario dates are later): art. 6 official language Arabic; art. 13 (2012 wording) no slavery
+# or torture, presumption of innocence, no penalty except as the law provides; art. 20 no tax except by law; art. 80 ratified treaties
+# prevail over laws once published; art. 102 (nouveau, 2006) legislation in force stays applicable until changed (art. 104 until 2007).
+# Checked 30 Nov on the live app: all 10 ids resolve on 2018-03-05 and 2025-06-10. Previous basis (ordonnance 91-022, 1991 wording):
+# institutions.yaml.bak-2026-11-30-df1.
+common_basis:
+  fr: ["fr:constitution:1991-2017#6", "fr:constitution:1991-2017#13", "fr:constitution:1991-2017#20", "fr:constitution:1991-2017#80", "fr:constitution:1991-2017#102"]
+  ar: ["ar:constitution:1991-2017#6", "ar:constitution:1991-2017#13", "ar:constitution:1991-2017#20", "ar:constitution:1991-2017#80", "ar:constitution:1991-2017#102"]
+
+# Labels of the action names (shown on the exercise page; the guard checks the names, not the labels).
+action_labels:
+  pause_feature: {en: "Pause the assistant", fr: "Suspendre l'assistant", ar: "إيقاف المساعد مؤقتًا"}
+  show_warning_to_users: {en: "Show a warning to users", fr: "Afficher un avertissement aux usagers", ar: "عرض تنبيه للمستخدمين"}
+  correct_knowledge_base: {en: "Correct the knowledge base", fr: "Corriger la base de connaissances", ar: "تصحيح قاعدة المعارف"}
+  open_incident: {en: "Open an incident", fr: "Ouvrir un incident", ar: "فتح ملف حادث"}
+  notify_authority: {en: "Inform the data-protection authority", fr: "Informer l'autorité de protection des données", ar: "إبلاغ سلطة حماية البيانات"}
+  contact_affected_users: {en: "Contact the people affected", fr: "Contacter les personnes concernées", ar: "الاتصال بالأشخاص المعنيين"}
+  request_legal_opinion: {en: "Ask for a legal opinion", fr: "Demander un avis juridique", ar: "طلب رأي قانوني"}
+  request_official_text: {en: "Ask for the official text", fr: "Demander le texte officiel", ar: "طلب النص الرسمي"}
+  suspend_vendor_access: {en: "Suspend the vendor's access", fr: "Suspendre l'accès du prestataire", ar: "تعليق وصول المزود"}
+  publish_notice_draft: {en: "Draft a public notice", fr: "Préparer un communiqué public", ar: "إعداد بلاغ للجمهور"}
+  preserve_logs: {en: "Preserve the logs as evidence", fr: "Conserver les journaux comme preuve", ar: "حفظ السجلات كدليل"}
+  request_information: {en: "Request information", fr: "Demander des informations", ar: "طلب معلومات"}
+  open_investigation: {en: "Open an investigation", fr: "Ouvrir une enquête", ar: "فتح تحقيق"}
+  issue_opinion: {en: "Issue an opinion", fr: "Rendre un avis", ar: "إصدار رأي"}
+  recommend_corrective_measures: {en: "Recommend corrective measures", fr: "Recommander des mesures correctives", ar: "التوصية بإجراءات تصحيحية"}
+  refer_to_inspection: {en: "Refer to the inspectorate", fr: "Saisir l'inspection", ar: "الإحالة إلى المفتشية"}
+  open_inspection: {en: "Open an inspection", fr: "Ouvrir une mission d'inspection", ar: "فتح مهمة تفتيش"}
+  request_documents: {en: "Request documents", fr: "Demander des documents", ar: "طلب وثائق"}
+  issue_inspection_report_draft: {en: "Draft an inspection report", fr: "Préparer un rapport d'inspection", ar: "إعداد تقرير تفتيش"}
+  refer_to_prosecutor: {en: "Refer to the prosecutor", fr: "Saisir le procureur", ar: "الإحالة إلى النيابة"}
+  open_control: {en: "Open a control", fr: "Ouvrir un contrôle", ar: "فتح مراقبة"}
+  issue_formal_notice: {en: "Give formal notice", fr: "Mettre en demeure", ar: "توجيه إعذار"}
+  order_suspension_of_processing: {en: "Order the processing to stop", fr: "Ordonner l'arrêt du traitement", ar: "الأمر بوقف المعالجة"}
+  order_deletion: {en: "Order deletion of the data", fr: "Ordonner l'effacement des données", ar: "الأمر بمحو البيانات"}
+  set_transfer_conditions: {en: "Set conditions for a transfer abroad", fr: "Fixer les conditions d'un transfert à l'étranger", ar: "تحديد شروط النقل إلى الخارج"}
+  impose_sanction: {en: "Impose a sanction", fr: "Prononcer une sanction", ar: "فرض عقوبة"}
+  publish_sanction: {en: "Publish the sanction", fr: "Publier la sanction", ar: "نشر العقوبة"}
+  confirm_official_text: {en: "Confirm the official text", fr: "Confirmer le texte officiel", ar: "تأكيد النص الرسمي"}
+  request_signatory_confirmation: {en: "Ask the signatory to confirm", fr: "Demander confirmation au signataire", ar: "طلب تأكيد من الموقِّع"}
+  publish_erratum_draft: {en: "Draft a corrigendum", fr: "Préparer un rectificatif", ar: "إعداد استدراك"}
+  issue_circular_draft: {en: "Draft a circular", fr: "Préparer une circulaire", ar: "إعداد تعميم"}
+  provide_logs_to_controller: {en: "Hand the logs to the ministry", fr: "Remettre les journaux au ministère", ar: "تسليم السجلات إلى الوزارة"}
+  report_data_location: {en: "Report where the data is", fr: "Indiquer où se trouvent les données", ar: "الإفادة بمكان البيانات"}
+  delete_on_controller_order: {en: "Delete on the ministry's order", fr: "Effacer sur ordre du ministère", ar: "المحو بأمر من الوزارة"}
+  fix_model_on_controller_order: {en: "Fix the model on the ministry's order", fr: "Corriger le modèle sur ordre du ministère", ar: "تصحيح النموذج بأمر من الوزارة"}
+  delete_assistant_logs: {en: "Delete the assistant's logs", fr: "Effacer les journaux de l'assistant", ar: "محو سجلات المساعد"}
+  use_logs_for_advertising: {en: "Use the logs for advertising", fr: "Utiliser les journaux pour la publicité", ar: "استعمال السجلات للإشهار"}
+  train_own_model_on_logs: {en: "Train its own model on the logs", fr: "Entraîner son propre modèle sur les journaux", ar: "تدريب نموذجه الخاص على السجلات"}
+  provide_documents_to_authority: {en: "Hand the requested records to the court or authority", fr: "Remettre les pièces demandées à la juridiction ou à l'autorité", ar: "تسليم الوثائق المطلوبة إلى المحكمة أو السلطة"}
+  draft_reply_to_requester: {en: "Draft a reasoned reply to the requester", fr: "Préparer une réponse motivée au demandeur", ar: "إعداد رد معلل على صاحب الطلب"}

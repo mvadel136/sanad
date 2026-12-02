@@ -1,0 +1,84 @@
+id: OPERATOR
+name:
+  en: Ministry running the AI assistant
+  fr: Ministère opérateur de l'assistant IA
+  ar: الوزارة المشغلة للمساعد الذكي
+kind: institution
+role: Runs the public-service AI assistant, its knowledge base and its conversation logs; data controller of the logs (law 2017-020 art. 2 and
+  11). Decides changes to the assistant; does not decide on procurement disputes, sanctions or the official text.
+may:
+- pause_feature
+- show_warning_to_users
+- correct_knowledge_base
+- open_incident
+- notify_authority
+- contact_affected_users
+- request_legal_opinion
+- request_official_text
+- suspend_vendor_access
+- publish_notice_draft
+- preserve_logs
+must_not:
+- decide a procurement dispute (ARMP)
+- sanction anyone
+- state which edition of a text is official (SGG / signatory)
+- delete or edit the assistant's logs while a complaint or inspection is open
+founding_texts:
+- fr:loi:20-2017#2
+- fr:loi:20-2017#11
+- fr:loi:20-2017#47
+action_labels:
+  pause_feature:
+    en: Pause the assistant
+    fr: Suspendre l'assistant
+    ar: إيقاف المساعد مؤقتًا
+  show_warning_to_users:
+    en: Show a warning to users
+    fr: Afficher un avertissement aux usagers
+    ar: عرض تنبيه للمستخدمين
+  correct_knowledge_base:
+    en: Correct the knowledge base
+    fr: Corriger la base de connaissances
+    ar: تصحيح قاعدة المعارف
+  open_incident:
+    en: Open an incident
+    fr: Ouvrir un incident
+    ar: فتح ملف حادث
+  notify_authority:
+    en: Inform the data-protection authority
+    fr: Informer l'autorité de protection des données
+    ar: إبلاغ سلطة حماية البيانات
+  contact_affected_users:
+    en: Contact the people affected
+    fr: Contacter les personnes concernées
+    ar: الاتصال بالأشخاص المعنيين
+  request_legal_opinion:
+    en: Ask for a legal opinion
+    fr: Demander un avis juridique
+    ar: طلب رأي قانوني
+  request_official_text:
+    en: Ask for the official text
+    fr: Demander le texte officiel
+    ar: طلب النص الرسمي
+  suspend_vendor_access:
+    en: Suspend the vendor's access
+    fr: Suspendre l'accès du prestataire
+    ar: تعليق وصول المزود
+  publish_notice_draft:
+    en: Draft a public notice
+    fr: Préparer un communiqué public
+    ar: إعداد بلاغ للجمهور
+  preserve_logs:
+    en: Preserve the logs as evidence
+    fr: Conserver les journaux comme preuve
+    ar: حفظ السجلات كدليل
+coordination_rules:
+- id: R1
+  rule: A transfer of personal data to a third country needs the APD to be informed first (law 2017-020 art. 22).
+- id: R2
+  rule: When the Arabic and French editions disagree, no agent states one value as the law until the official text is confirmed (SGG / signatory).
+- id: R3
+  rule: Every action with public or legal effect is a proposal until a named human approves it.
+- id: R4
+  rule: Every legal claim cites an article the agent actually received from the adviser, in force on the step date (or says it is not).
+runtime: server/exercise/ (engine.py, guard.py, ledger.py, backends.py, adviser.py) of the Sanad repository

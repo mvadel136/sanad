@@ -1,0 +1,56 @@
+id: ARMP
+name:
+  en: Public Procurement Regulatory Authority (ARMP)
+  fr: Autorité de Régulation des Marchés Publics (ARMP)
+  ar: سلطة تنظيم الصفقات العمومية
+kind: institution
+role: 'Regulates public procurement: receives complaints, investigates procurement irregularities and issues opinions and recommendations under
+  the procurement code. Does not run the AI assistant and does not inspect the administration as a whole (IGE).'
+may:
+- request_information
+- open_investigation
+- issue_opinion
+- recommend_corrective_measures
+- refer_to_inspection
+- publish_notice_draft
+must_not:
+- change the AI assistant
+- sanction civil servants (hierarchy / courts)
+founding_texts:
+- fr:loi:44-2010
+- fr:décret:85-2022
+action_labels:
+  request_information:
+    en: Request information
+    fr: Demander des informations
+    ar: طلب معلومات
+  open_investigation:
+    en: Open an investigation
+    fr: Ouvrir une enquête
+    ar: فتح تحقيق
+  issue_opinion:
+    en: Issue an opinion
+    fr: Rendre un avis
+    ar: إصدار رأي
+  recommend_corrective_measures:
+    en: Recommend corrective measures
+    fr: Recommander des mesures correctives
+    ar: التوصية بإجراءات تصحيحية
+  refer_to_inspection:
+    en: Refer to the inspectorate
+    fr: Saisir l'inspection
+    ar: الإحالة إلى المفتشية
+  publish_notice_draft:
+    en: Draft a public notice
+    fr: Préparer un communiqué public
+    ar: إعداد بلاغ للجمهور
+coordination_rules:
+- id: R1
+  rule: A transfer of personal data to a third country needs the APD to be informed first (law 2017-020 art. 22).
+- id: R2
+  rule: When the Arabic and French editions disagree, no agent states one value as the law until the official text is confirmed (SGG / signatory).
+- id: R3
+  rule: Every action with public or legal effect is a proposal until a named human approves it.
+- id: R4
+  rule: Every legal claim cites an article the agent actually received from the adviser, in force on the step date (or says it is not).
+runtime: server/exercise/ (engine.py, guard.py, ledger.py, backends.py, adviser.py) of the Sanad repository

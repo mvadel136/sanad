@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 920" width="1040" height="920" role="img" aria-labelledby="pt pd" font-family="Readex Pro, system-ui, -apple-system, Segoe UI, sans-serif">
+<title id="pt">Sanad pipeline: from Gazette PDF to a checked answer</title>
+<desc id="pd">Left column: the eight build steps run once over the archive. Right column: the six steps run for each question. The diagram carries no figures: the counts are shown in the app, computed from its data, and the measured test results are in the README that comes with the app.</desc>
+<style>
+  svg { --bg:#FBFCFD; --box:#F4F7FA; --ink:#14213D; --ink2:#3D4A66; --mut:#66728A; --b:#1F5FAD; --a:#1F9384; --ring:#DCE3EB; }
+  .bg { fill: var(--bg); }
+  .step rect { fill: var(--box); stroke: var(--ring); stroke-width: 1; }
+  .build rect.bar { fill: var(--b); stroke: none; } .ask rect.bar { fill: var(--a); stroke: none; }
+  text.t { fill: var(--ink); font-size: 14.5px; font-weight: 600; }
+  text.l { fill: var(--ink2); font-size: 12.5px; }
+  text.h { fill: var(--ink); font-size: 16px; font-weight: 600; }
+  text.m { fill: var(--mut); font-size: 12px; }
+  .arr { stroke: var(--mut); stroke-width: 1.5; fill: none; } .arrh { fill: var(--mut); }
+</style>
+<rect class="bg" x="0" y="0" width="1040" height="920"/>
+<text class="h" x="24" y="34">Build, once over the whole archive</text>
+<text class="m" x="24" y="54">rules and code; paid AI only in step 2 (OCR), step 6 (Sonnet) and the vectors of step 8</text>
+<text class="h" x="700" y="34">Answer, for each question</text>
+<text class="m" x="700" y="54">offline except Cohere (B) and Sonnet (E)</text>
+<g role="list" aria-label="Build steps">
+<g class="step build" role="listitem" aria-label="1  Files: the Gazette's issue files in both editions, and other legal documents; every page kept with its file name and its page number in the file">
+<rect x="24" y="78" width="640" height="78" rx="10"/>
+<rect class="bar" x="24" y="88" width="4" height="58" rx="2"/>
+<text class="t" x="42" y="104">1  Files</text>
+<text class="l" x="42" y="127">the Gazette's issue files in both editions, and other legal documents</text>
+<text class="l" x="42" y="144">every page kept with its file name and its page number in the file</text>
+</g>
+<path class="arr" d="M64,158V170"/><path class="arrh" d="M60,167L64,173L68,167Z"/>
+<g class="step build" role="listitem" aria-label="2  Best text of each page: born-digital text where the PDF has it; a new OCR for scanned pages; old OCR kept for good French scans  ·  OmniPage for the rest; a second reader re-reads the numbers; pages with unsure digits are flagged">
+<rect x="24" y="174" width="640" height="95" rx="10"/>
+<rect class="bar" x="24" y="184" width="4" height="75" rx="2"/>
+<text class="t" x="42" y="200">2  Best text of each page</text>
+<text class="l" x="42" y="223">born-digital text where the PDF has it; a new OCR for scanned pages</text>
+<text class="l" x="42" y="240">old OCR kept for good French scans  ·  OmniPage for the rest</text>
+<text class="l" x="42" y="257">a second reader re-reads the numbers; pages with unsure digits are flagged</text>
+</g>
+<path class="arr" d="M64,271V283"/><path class="arrh" d="M60,280L64,286L68,280Z"/>
+<g class="step build" role="listitem" aria-label="3  Act headings (rules, no AI): act headings found by rules; tables of contents set apart; one act per heading and edition, with its number and its date">
+<rect x="24" y="287" width="640" height="78" rx="10"/>
+<rect class="bar" x="24" y="297" width="4" height="58" rx="2"/>
+<text class="t" x="42" y="313">3  Act headings (rules, no AI)</text>
+<text class="l" x="42" y="336">act headings found by rules; tables of contents set apart</text>
+<text class="l" x="42" y="353">one act per heading and edition, with its number and its date</text>
+</g>
+<path class="arr" d="M64,367V379"/><path class="arrh" d="M60,376L64,382L68,376Z"/>
+<g class="step build" role="listitem" aria-label="4  French-Arabic twins: the same act found in both editions; merged into one legal text when the two dates agree within 3 days">
+<rect x="24" y="383" width="640" height="78" rx="10"/>
+<rect class="bar" x="24" y="393" width="4" height="58" rx="2"/>
+<text class="t" x="42" y="409">4  French-Arabic twins</text>
+<text class="l" x="42" y="432">the same act found in both editions</text>
+<text class="l" x="42" y="449">merged into one legal text when the two dates agree within 3 days</text>
+</g>
+<path class="arr" d="M64,463V475"/><path class="arrh" d="M60,472L64,478L68,472Z"/>
+<g class="step build" role="listitem" aria-label="5  Articles: each act cut into its articles, in both editions; the article is the unit that answers quote">
+<rect x="24" y="479" width="640" height="78" rx="10"/>
+<rect class="bar" x="24" y="489" width="4" height="58" rx="2"/>
+<text class="t" x="42" y="505">5  Articles</text>
+<text class="l" x="42" y="528">each act cut into its articles, in both editions</text>
+<text class="l" x="42" y="545">the article is the unit that answers quote</text>
+</g>
+<path class="arr" d="M64,559V571"/><path class="arrh" d="M60,568L64,574L68,568Z"/>
+<g class="step build" role="listitem" aria-label="6  Changes (amend, complete, repeal): read article by article by Sonnet, or from titles and later texts; the sentence that proves each change is kept, with its page">
+<rect x="24" y="575" width="640" height="78" rx="10"/>
+<rect class="bar" x="24" y="585" width="4" height="58" rx="2"/>
+<text class="t" x="42" y="601">6  Changes (amend, complete, repeal)</text>
+<text class="l" x="42" y="624">read article by article by Sonnet, or from titles and later texts</text>
+<text class="l" x="42" y="641">the sentence that proves each change is kept, with its page</text>
+</g>
+<path class="arr" d="M64,655V667"/><path class="arrh" d="M60,664L64,670L68,664Z"/>
+<g class="step build" role="listitem" aria-label="7  Law graph: references and changes between texts, linked to the exact text when certain; a link that cannot be resolved stays open  ·  PageRank on references">
+<rect x="24" y="671" width="640" height="78" rx="10"/>
+<rect class="bar" x="24" y="681" width="4" height="58" rx="2"/>
+<text class="t" x="42" y="697">7  Law graph</text>
+<text class="l" x="42" y="720">references and changes between texts, linked to the exact text when certain</text>
+<text class="l" x="42" y="737">a link that cannot be resolved stays open  ·  PageRank on references</text>
+</g>
+<path class="arr" d="M64,751V763"/><path class="arrh" d="M60,760L64,766L68,760Z"/>
+<g class="step build" role="listitem" aria-label="8  Indexes: page words (FTS5 + Arabic light stem, French Snowball)  ·  passages + Cohere v4 vectors; article index  ·  act titles; FR-AR lexicon mined from the titles of twin acts">
+<rect x="24" y="767" width="640" height="95" rx="10"/>
+<rect class="bar" x="24" y="777" width="4" height="75" rx="2"/>
+<text class="t" x="42" y="793">8  Indexes</text>
+<text class="l" x="42" y="816">page words (FTS5 + Arabic light stem, French Snowball)  ·  passages + Cohere v4 vectors</text>
+<text class="l" x="42" y="833">article index  ·  act titles</text>
+<text class="l" x="42" y="850">FR-AR lexicon mined from the titles of twin acts</text>
+</g>
+</g><g role="list" aria-label="Answer steps">
+<g class="step ask" role="listitem" aria-label="A  Question: act numbers, dates and the language; are read from the question">
+<rect x="700" y="78" width="316" height="78" rx="10"/>
+<rect class="bar" x="700" y="88" width="4" height="58" rx="2"/>
+<text class="t" x="718" y="104">A  Question</text>
+<text class="l" x="718" y="127">act numbers, dates and the language</text>
+<text class="l" x="718" y="144">are read from the question</text>
+</g>
+<path class="arr" d="M740,158V170"/><path class="arrh" d="M736,167L740,173L744,167Z"/>
+<g class="step ask" role="listitem" aria-label="B  Find pages: words + translated words + Cohere,; fused by reciprocal rank (k = 60); offline: words and translated words only">
+<rect x="700" y="174" width="316" height="112" rx="10"/>
+<rect class="bar" x="700" y="184" width="4" height="92" rx="2"/>
+<text class="t" x="718" y="200">B  Find pages</text>
+<text class="l" x="718" y="223">words + translated words + Cohere,</text>
+<text class="l" x="718" y="240">fused by reciprocal rank (k = 60)</text>
+<text class="l" x="718" y="257">offline: words and translated words only</text>
+
+</g>
+<path class="arr" d="M740,288V300"/><path class="arrh" d="M736,297L740,303L744,297Z"/>
+<g class="step ask" role="listitem" aria-label="C  Find articles: article index: rare words weigh more,; laws before decrees, individual acts; pushed down (x 0.35)">
+<rect x="700" y="304" width="316" height="95" rx="10"/>
+<rect class="bar" x="700" y="314" width="4" height="75" rx="2"/>
+<text class="t" x="718" y="330">C  Find articles</text>
+<text class="l" x="718" y="353">article index: rare words weigh more,</text>
+<text class="l" x="718" y="370">laws before decrees, individual acts</text>
+<text class="l" x="718" y="387">pushed down (x 0.35)</text>
+</g>
+<path class="arr" d="M740,401V413"/><path class="arrh" d="M736,410L740,416L744,410Z"/>
+<g class="step ask" role="listitem" aria-label="D  Status on a date: status_at(): express repeals only,; 'presumed in force' when none found; with the sentence and the page; that prove each change">
+<rect x="700" y="417" width="316" height="112" rx="10"/>
+<rect class="bar" x="700" y="427" width="4" height="92" rx="2"/>
+<text class="t" x="718" y="443">D  Status on a date</text>
+<text class="l" x="718" y="466">status_at(): express repeals only,</text>
+<text class="l" x="718" y="483">'presumed in force' when none found</text>
+<text class="l" x="718" y="500">with the sentence and the page</text>
+<text class="l" x="718" y="517">that prove each change</text>
+</g>
+<path class="arr" d="M740,531V543"/><path class="arrh" d="M736,540L740,546L744,540Z"/>
+<g class="step ask" role="listitem" aria-label="E  Answer: AI (Sonnet 5.5) from numbered extracts;; no-AI mode: the closest articles; as printed, and the page; they are printed on">
+<rect x="700" y="547" width="316" height="112" rx="10"/>
+<rect class="bar" x="700" y="557" width="4" height="92" rx="2"/>
+<text class="t" x="718" y="573">E  Answer</text>
+<text class="l" x="718" y="596">AI (Sonnet 5.5) from numbered extracts;</text>
+<text class="l" x="718" y="613">no-AI mode: the closest articles</text>
+<text class="l" x="718" y="630">as printed, and the page</text>
+<text class="l" x="718" y="647">they are printed on</text>
+</g>
+<path class="arr" d="M740,661V673"/><path class="arrh" d="M736,670L740,676L744,670Z"/>
+<g class="step ask" role="listitem" aria-label="F  Guard: every number of 3+ digits and every act; number must be in the extracts;; prepared answers are checked the same way">
+<rect x="700" y="677" width="316" height="95" rx="10"/>
+<rect class="bar" x="700" y="687" width="4" height="75" rx="2"/>
+<text class="t" x="718" y="703">F  Guard</text>
+<text class="l" x="718" y="726">every number of 3+ digits and every act</text>
+<text class="l" x="718" y="743">number must be in the extracts;</text>
+<text class="l" x="718" y="760">prepared answers are checked the same way</text>
+</g>
+<path class="arr" d="M664,814.5H682.0V198H694"/><path class="arrh" d="M691,194L698,198L691,202Z"/>
+<text class="m" x="676.0" y="506.25" text-anchor="middle" transform="rotate(-90 676.0 506.25)">indexes used by B, C and D</text>
+<text class="m" x="24" y="906">No figures here on purpose: the counts are on Explore (The Gazette in numbers, A closer look at the data), computed from the data; the measured test results are in the app's README.</text>
+</g></svg>

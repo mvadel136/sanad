@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سند · Sanad</title>
+<meta name="description" content="الجريدة الرسمية الموريتانية، مع الصفحة المطبوعة لكل جواب. Le Journal officiel de Mauritanie, avec la page imprimée pour chaque réponse.">
+<meta name="theme-color" content="#14213D">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/ReadexPro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="viz/viz.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">انتقل إلى المحتوى</a>
+<aside class="util" id="util" aria-label="Sanad"><div class="wrap">
+  <p id="not-official"></p>
+  <nav class="langs" aria-label="Langue · اللغة · Language">
+    <button type="button" data-lang="ar" lang="ar">العربية</button><button type="button" data-lang="fr" lang="fr">Français</button><button type="button" data-lang="en" lang="en">English</button>
+  </nav>
+</div></aside>
+<header class="head" id="head"><div class="wrap">
+  <a class="brand" href="#/" id="brand"><img id="logo" src="img/mark.svg" alt="" width="40" height="40"><span class="brand-name" lang="ar">سند</span><small id="brand-sub"></small></a>
+  <nav class="nav" id="nav" aria-label="Sanad">
+    <a href="#/ask" data-nav="ask"></a><a href="#/chat" data-nav="chat"></a><a href="#/texts" data-nav="texts"></a><a href="#/explore" data-nav="explore"></a><a href="#/errors" data-nav="errors"></a><a href="#/institutions" data-nav="inst"></a>
+  </nav>
+  <form class="head-search" role="search" id="head-search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <label class="sr" for="hs" id="hs-label"></label><input id="hs" type="search" dir="auto" enterkeyhint="search" autocomplete="off" minlength="2" required>
+  </form>
+  <nav class="head-lang" aria-label="Langue · اللغة · Language"><button type="button" data-lang="ar" lang="ar">ع</button><button type="button" data-lang="fr" lang="fr">FR</button><button type="button" data-lang="en" lang="en">EN</button></nav>
+</div></header>
+
+<main id="main" class="viz-root" tabindex="-1"></main>
+
+<footer class="foot" id="foot"></footer>
+
+<nav class="tabs" id="tabs" aria-label="Sanad">
+  <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-6h-5v6H4z"/></svg><span></span></a>
+  <a href="#/ask" data-tab="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span></span></a>
+  <a href="#/chat" data-tab="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v8H8l-5 4zM9 16h7l5 4V9h-3"/></svg><span></span></a>
+  <a href="#/texts" data-tab="texts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h4"/></svg><span></span></a>
+  <a href="#/explore" data-tab="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span></span></a>
+  <button type="button" data-tab="more" aria-haspopup="dialog" aria-controls="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span></span></button>
+</nav>
+
+<dialog id="more" class="sheet-dlg" aria-labelledby="more-title" closedby="any"><div class="sheet-in" id="more-in"></div></dialog>
+
+<dialog id="viewer" aria-labelledby="viewer-title" closedby="any">
+  <div class="v-bar">
+    <h1 id="viewer-title"></h1>
+    <button type="button" class="icon-btn" data-act="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="sr" id="v-close-label"></span></button>
+  </div>
+  <div class="v-tools" role="toolbar" id="v-tools"></div>
+  <div class="v-main"><div class="v-body" id="v-body" tabindex="0" role="region" aria-labelledby="viewer-title"></div><aside class="v-side" id="v-side"></aside></div>
+  <div class="v-pager" id="v-pager"></div>
+</dialog>
+</body>
+</html>
